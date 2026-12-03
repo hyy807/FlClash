@@ -129,6 +129,20 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup Android Signing (fork)
+        if: startsWith(matrix.platform,'android') && github.repository != 'chen08209/FlClash'
+        run: |
+          # A fork has no release keystore; sign with a local self-signed one so
+          # the APK installs instead of failing on an empty secret.
+          keytool -genkeypair -v -keystore android/app/keystore.jks -storetype JKS \
+            -keyalg RSA -keysize 2048 -validity 10000 -alias flclash \
+            -storepass flclash -keypass flclash -dname "CN=FlClash Fork, O=FlClash, C=CN"
+          {
+            echo "keyAlias=flclash"
+            echo "storePassword=flclash"
+            echo "keyPassword=flclash"
+          } >> android/local.properties
+
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
@@ -433,7 +447,7 @@ jobs:
           mv pubspec.yaml.tmp pubspec.yaml
 
       - name: Setup Android Signing
-        if: startsWith(matrix.platform,'android')
+        if: startsWith(matrix.platform,'android') && github.repository == 'chen08209/FlClash'
         run: |
           echo "${{ secrets.KEYSTORE }}" | base64 --decode > android/app/keystore.jks
           {

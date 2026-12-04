@@ -142,6 +142,16 @@
                 "f124cf6",
                 "c1c9332"
               ]
+            },
+            {
+              "id": "5b2181e",
+              "scope": "ci",
+              "text": "The Windows module prefetch step keeps its expected formatting"
+            },
+            {
+              "id": "eed0faf",
+              "scope": "core",
+              "text": "The vendored module set matches the pinned upstream revision"
             }
           ]
         },

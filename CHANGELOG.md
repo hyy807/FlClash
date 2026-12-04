@@ -22,6 +22,8 @@
 - **core** HTTPUpgrade share links no longer import as WebSocket (47824d4)
 - **connections** App icons show whenever the app is known and keep their place while loading (5c5964f)
 - **desktop** macOS tray windows stay on the current Space; windows use the target display's scale; AppImage without a bundled libstdc++; cleaner deb removal; the Windows installer only stops its own processes (c620dc9)
+- **ci** The Windows module prefetch step keeps its expected formatting (5b2181e)
+- **core** The vendored module set matches the pinned upstream revision (eed0faf)
 - **ui** Pages open at the top and on the selected profile; sheets open from sheets as pages; the editor shows its spinner and grows its sheet; calmer success and warning colors; remote icons hold their size (b08bcd9)
 
 **Performance**

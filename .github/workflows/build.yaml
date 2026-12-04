@@ -111,7 +111,7 @@ jobs:
 
   desktop:
     name: Desktop ${{ matrix.platform }}
-    if: github.event_name != 'tag'
+    if: github.repository == 'chen08209/FlClash'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false

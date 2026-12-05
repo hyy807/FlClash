@@ -49,6 +49,10 @@ final _ruleSetSites = {
     const Sniffer(skipDstAddress: ['rule-set:x']),
     SnifferOverrideKey.skipDstAddress,
   ),
+  'domains': _sniffer(
+    const Sniffer(forceDomain: ['rule-set:x']),
+    SnifferOverrideKey.forceDomain,
+  ),
 };
 
 /// A server dialing through a proxy named `x` in each list the core reads.
@@ -100,6 +104,8 @@ void main() {
           'parseDomain',
           'parseIPRuleSet',
           'parseDomainRuleSet',
+          'parseMitm',
+          'parseMitmDomain',
         },
       );
     });

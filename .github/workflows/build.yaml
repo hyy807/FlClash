@@ -305,6 +305,9 @@ jobs:
       # CORE_MAX_BYTES in concord/.github/workflows/ci.yaml.
       CORE_MAX_BYTES: 38000000
       CONCORD_REQUIRE_APP_TREE: '1'
+      # concord-quic's bbr_startup path-migration test is flaky under parallel
+      # test threads (1/5 locally failed at 3 threads, 10/10 passed serial).
+      RUST_TEST_THREADS: '1'
     steps:
       - name: Checkout
         uses: actions/checkout@v4

@@ -5,4 +5,4 @@
 [submodule "concord"]
 	path = concord
 	url = https://github.com/hyy807/concord.git
-	branch = perf/private-stream-bounds
+	branch = sync/main-private-protocols
